@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar - Classroom do nandin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/classroom.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">📚</div>
+        <h1 class="auth-title">Classroom do nandin</h1>
+        <p class="auth-subtitle">Crie sua conta</p>
+      </div>
+
+      <form id="registerForm" class="form">
+        <div id="errorMessage"></div>
+
+        <div class="form-group">
+          <label for="name">Nome Completo</label>
+          <input type="text" id="name" placeholder="João Silva" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input type="password" id="password" placeholder="••••••••" minlength="6" required>
+          <small class="form-help">Mínimo de 6 caracteres</small>
+        </div>
+
+        <div class="form-group">
+          <label>Tipo de Conta *</label>
+          <div class="role-selector">
+            <div class="role-option">
+              <input type="radio" id="teacher" name="role" value="teacher" required>
+              <label for="teacher" class="role-label">
+                <span class="role-icon">👨‍🏫</span>
+                <span class="role-name">Professor</span>
+              </label>
+            </div>
+            <div class="role-option">
+              <input type="radio" id="student" name="role" value="student" required>
+              <label for="student" class="role-label">
+                <span class="role-icon">👤</span>
+                <span class="role-name">Aluno</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Criar Conta
+        </button>
+      </form>
+
+      <div class="form-footer">
+        Já tem uma conta? <a href="login.html">Faça login aqui</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const errorDiv = document.getElementById('errorMessage');
+
+      try {
+        // Load demo data if needed
+        await storage.loadSampleData();
+
+        // Register user
+        auth.register(email, password, name, role);
+        notifier.success('Conta criada com sucesso!');
+        
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 500);
+      } catch (error) {
+        errorDiv.innerHTML = `<div class="error-message">${error.message}</div>`;
+        notifier.error(error.message);
+      }
+    });
+  </script>
+</body>
+</html>

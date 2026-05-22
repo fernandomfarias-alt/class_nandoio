@@ -1,0 +1,142 @@
+{
+  "users": [
+    {
+      "id": "user_1",
+      "name": "João Silva",
+      "email": "joao@email.com",
+      "password": "password123",
+      "role": "teacher",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=joao",
+      "bio": "Passionate about education and technology",
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": "user_2",
+      "name": "Maria Santos",
+      "email": "maria@email.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=maria",
+      "bio": "Computer Science student",
+      "createdAt": "2024-02-01"
+    },
+    {
+      "id": "user_3",
+      "name": "Carlos Oliveira",
+      "email": "carlos@email.com",
+      "password": "password123",
+      "role": "student",
+      "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=carlos",
+      "bio": "Always learning",
+      "createdAt": "2024-02-05"
+    }
+  ],
+  "classrooms": [
+    {
+      "id": "class_1",
+      "name": "Introdução à Programação",
+      "subject": "Programação",
+      "description": "Aprenda os fundamentos de programação com HTML, CSS e JavaScript",
+      "teacher": "user_1",
+      "banner": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800",
+      "inviteCode": "PROG2024",
+      "members": ["user_1", "user_2", "user_3"],
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": "class_2",
+      "name": "Web Design Avançado",
+      "subject": "Design",
+      "description": "Técnicas avançadas de design responsivo e UX/UI",
+      "teacher": "user_1",
+      "banner": "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800",
+      "inviteCode": "DESIGN24",
+      "members": ["user_1", "user_2"],
+      "createdAt": "2024-01-20"
+    }
+  ],
+  "assignments": [
+    {
+      "id": "assign_1",
+      "classroomId": "class_1",
+      "title": "Projeto HTML Básico",
+      "instructions": "Crie uma página HTML com um formulário de contato usando semântica correta",
+      "dueDate": "2024-03-15",
+      "points": 100,
+      "createdAt": "2024-02-01",
+      "submissions": [
+        {
+          "studentId": "user_2",
+          "submittedAt": "2024-03-14",
+          "grade": 95,
+          "feedback": "Excelente trabalho! HTML muito bem estruturado.",
+          "files": ["form.html"]
+        }
+      ]
+    },
+    {
+      "id": "assign_2",
+      "classroomId": "class_1",
+      "title": "CSS Responsivo",
+      "instructions": "Desenvolva um layout responsivo com CSS Grid e Flexbox",
+      "dueDate": "2024-03-22",
+      "points": 100,
+      "createdAt": "2024-02-05",
+      "submissions": []
+    }
+  ],
+  "posts": [
+    {
+      "id": "post_1",
+      "classroomId": "class_1",
+      "authorId": "user_1",
+      "content": "Bem-vindos à aula! Vamos começar com os conceitos fundamentais de programação.",
+      "createdAt": "2024-02-01T10:00:00",
+      "isPinned": true,
+      "comments": [
+        {
+          "id": "comment_1",
+          "authorId": "user_2",
+          "content": "Ótimo! Estou ansioso para começar.",
+          "createdAt": "2024-02-01T10:30:00"
+        }
+      ],
+      "reactions": {"👍": 2, "❤️": 1}
+    },
+    {
+      "id": "post_2",
+      "classroomId": "class_1",
+      "authorId": "user_1",
+      "content": "Lembrando que o prazo da atividade 1 é amanhã!",
+      "createdAt": "2024-03-14T09:00:00",
+      "isPinned": false,
+      "comments": [],
+      "reactions": {"👍": 1}
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif_1",
+      "userId": "user_2",
+      "type": "assignment",
+      "message": "Novo trabalho postado em Introdução à Programação",
+      "classroomId": "class_1",
+      "createdAt": "2024-02-05T14:00:00",
+      "read": false
+    },
+    {
+      "id": "notif_2",
+      "userId": "user_2",
+      "type": "grade",
+      "message": "Sua nota em 'Projeto HTML Básico' foi publicada",
+      "classroomId": "class_1",
+      "createdAt": "2024-03-14T15:30:00",
+      "read": false
+    }
+  ],
+  "settings": {
+    "darkMode": false,
+    "notifications": true,
+    "language": "pt-BR"
+  }
+}

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atividade - Classroom do nandin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/classroom.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span>📚</span>
+        <span>Classroom</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-link" data-nav="dashboard" style="position: relative;">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </div>
+      </nav>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Configurações</div>
+        <div class="nav-link" data-nav="profile" style="position: relative;">
+          <span>👤</span>
+          <span>Perfil</span>
+        </div>
+        <div class="nav-link" data-logout>
+          <span>🚪</span>
+          <span>Sair</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <button id="backBtn" class="back-button">←</button>
+          <h1 class="header-title">Atividade</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="darkModeToggle" title="Alternar modo escuro">🌙</button>
+          <button id="notificationBell" title="Notificações">🔔</button>
+
+          <div class="user-menu">
+            <img id="userAvatar" src="" alt="Avatar" class="avatar-sm">
+            <div class="user-info">
+              <div class="user-name" id="userName">Usuário</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Assignment Details -->
+      <div class="classroom-page">
+        <div class="page-header">
+          <h1 id="assignmentTitle">Título da Atividade</h1>
+        </div>
+
+        <div class="classroom-info-bar">
+          <div class="info-stat">
+            <strong id="assignmentPoints">100</strong>
+            <small>Pontos</small>
+          </div>
+          <div class="info-stat">
+            <strong id="assignmentDueDate">Data</strong>
+            <small>Data de Entrega</small>
+          </div>
+        </div>
+
+        <!-- Assignment Content -->
+        <div id="assignmentContent" class="assignment-details">
+          <!-- Content will be rendered here -->
+        </div>
+
+        <!-- Submissions Section -->
+        <div id="submissionsContainer" class="submission-section">
+          <!-- Submissions will be rendered here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/assignments.js"></script>
+</body>
+</html>

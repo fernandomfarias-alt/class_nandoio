@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sala de Aula - Classroom do nandin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/classroom.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span>📚</span>
+        <span>Classroom</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-link" data-nav="dashboard" style="position: relative;">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </div>
+      </nav>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Configurações</div>
+        <div class="nav-link" data-nav="profile" style="position: relative;">
+          <span>👤</span>
+          <span>Perfil</span>
+        </div>
+        <div class="nav-link" data-nav="settings" style="position: relative;">
+          <span>⚙️</span>
+          <span>Configurações</span>
+        </div>
+        <div class="nav-link" data-logout>
+          <span>🚪</span>
+          <span>Sair</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <button id="backBtn" class="back-button">←</button>
+          <h1 class="header-title" id="classroomName">Sala de Aula</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="darkModeToggle" title="Alternar modo escuro">🌙</button>
+          <button id="notificationBell" title="Notificações">🔔</button>
+
+          <div class="user-menu">
+            <img id="userAvatar" src="" alt="Avatar" class="avatar-sm">
+            <div class="user-info">
+              <div class="user-name" id="userName">Usuário</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Classroom Header -->
+      <div class="classroom-page">
+        <div class="classroom-header">
+          <div class="classroom-banner-large" id="classroomBanner"></div>
+          <div class="classroom-header-content">
+            <h1 class="classroom-header-title" id="classroomName">Nome da Sala</h1>
+            <div class="classroom-header-meta">
+              <div class="classroom-header-item">
+                <strong>Disciplina:</strong>
+                <span id="classroomSubject">Disciplina</span>
+              </div>
+              <div class="classroom-header-item">
+                <strong>Membros:</strong>
+                <span id="memberCount">0</span>
+              </div>
+              <div class="classroom-header-item">
+                <strong>Atividades:</strong>
+                <span id="assignmentCount">0</span>
+              </div>
+            </div>
+            <p id="classroomDescription" class="classroom-header-item">Descrição da sala</p>
+
+            <div id="inviteCodeSection" style="display: none;" class="invite-code-section">
+              <div>
+                <strong>Código de Convite:</strong>
+                <div class="invite-code" id="inviteCode">XXXXX</div>
+              </div>
+              <button id="copyInviteCodeBtn" class="btn btn-small btn-secondary">
+                Copiar Código
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-navigation">
+          <button data-tab="stream" class="active">📝 Stream</button>
+          <button data-tab="assignments">📋 Atividades</button>
+          <button data-tab="members">👥 Membros</button>
+          <button data-tab="grades" id="gradesTab" style="display: none;">📊 Notas</button>
+        </div>
+
+        <!-- Tab Contents -->
+        <div data-tab-content="stream" class="active stream-content">
+          <!-- Posts will be rendered here -->
+        </div>
+
+        <div data-tab-content="assignments" class="assignments-content">
+          <!-- Assignments will be rendered here -->
+        </div>
+
+        <div data-tab-content="members" class="members-content">
+          <!-- Members will be rendered here -->
+        </div>
+
+        <div data-tab-content="grades" class="grades-content" style="display: none;">
+          <!-- Grades will be rendered here -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/classroom.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (auth.isTeacher()) {
+        document.getElementById('inviteCodeSection').style.display = 'flex';
+      } else {
+        // Show grades tab for students
+        document.getElementById('gradesTab').style.display = 'block';
+        const gradesContent = document.querySelector('[data-tab-content="grades"]');
+        if (gradesContent) {
+          gradesContent.style.display = 'block';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

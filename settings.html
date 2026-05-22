@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configurações - Classroom do nandin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/classroom.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span>📚</span>
+        <span>Classroom</span>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-link" data-nav="dashboard" style="position: relative;">
+          <span>🏠</span>
+          <span>Dashboard</span>
+        </div>
+      </nav>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Configurações</div>
+        <div class="nav-link" data-nav="profile" style="position: relative;">
+          <span>👤</span>
+          <span>Perfil</span>
+        </div>
+        <div class="nav-link active" data-nav="settings" style="position: relative;">
+          <span>⚙️</span>
+          <span>Configurações</span>
+        </div>
+        <div class="nav-link" data-logout>
+          <span>🚪</span>
+          <span>Sair</span>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <h1 class="header-title">Configurações</h1>
+        </div>
+
+        <div class="header-actions">
+          <button id="darkModeToggle" title="Alternar modo escuro">🌙</button>
+          <button id="notificationBell" title="Notificações">🔔</button>
+
+          <div class="user-menu">
+            <img id="userAvatar" src="" alt="Avatar" class="avatar-sm">
+            <div class="user-info">
+              <div class="user-name" id="userName">Usuário</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Settings Content -->
+      <div class="settings-container">
+        <!-- Appearance Settings -->
+        <div class="settings-section">
+          <h3>Aparência</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Modo Escuro</strong>
+              <small>Ativar tema escuro em toda a plataforma</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="darkModeSwitch">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="settings-section">
+          <h3>Notificações</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Notificações Ativadas</strong>
+              <small>Receba alertas de atividades e notas</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="notificationsSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Novas Atividades</strong>
+              <small>Notificar quando novos trabalhos forem postados</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="assignmentSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Notas Postadas</strong>
+              <small>Notificar quando suas notas forem divulgadas</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="gradeSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Novos Comentários</strong>
+              <small>Notificar quando houver novos comentários em seus posts</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="commentSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Language Settings -->
+        <div class="settings-section">
+          <h3>Idioma</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Idioma da Plataforma</strong>
+            </div>
+            <select id="languageSelect">
+              <option value="pt-BR">Português (Brasil)</option>
+              <option value="en-US">English (United States)</option>
+              <option value="es-ES">Español (España)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Privacy Settings -->
+        <div class="settings-section">
+          <h3>Privacidade</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Perfil Público</strong>
+              <small>Permitir que outros usuários vejam seu perfil</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="publicProfileSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Mostrar Status Online</strong>
+              <small>Deixar visível quando você está ativo</small>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" id="onlineStatusSwitch" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Data & Storage -->
+        <div class="settings-section">
+          <h3>Dados & Armazenamento</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Dados Locais</strong>
+              <small>Seus dados são armazenados localmente no navegador</small>
+            </div>
+            <button class="btn btn-small btn-secondary" id="exportDataBtn">
+              📥 Exportar Dados
+            </button>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Limpar Dados</strong>
+              <small>Remover todos os dados locais (não pode ser desfeito)</small>
+            </div>
+            <button class="btn btn-small btn-danger" id="clearDataBtn">
+              🗑️ Limpar Dados
+            </button>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="settings-section">
+          <h3>Sobre</h3>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Classroom do nandin</strong>
+              <small>Versão 1.0.0</small>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-label">
+              <strong>Frontend Moderno</strong>
+              <small>HTML5, CSS3, JavaScript Vanilla</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <div style="display: flex; gap: var(--spacing-md); margin-top: var(--spacing-xl);">
+          <button id="saveSettingsBtn" class="btn btn-primary">
+            💾 Salvar Configurações
+          </button>
+          <button class="btn btn-secondary" data-nav="dashboard">
+            Voltar
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/darkmode.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!auth.isLoggedIn()) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const settings = storage.getSettings();
+
+      // Setup user info
+      document.getElementById('userAvatar').src = auth.currentUser.avatar;
+      document.getElementById('userName').textContent = auth.currentUser.name;
+
+      // Load settings
+      document.getElementById('darkModeSwitch').checked = settings.darkMode;
+      document.getElementById('notificationsSwitch').checked = settings.notifications;
+      document.getElementById('languageSelect').value = settings.language;
+
+      // Dark mode toggle
+      document.getElementById('darkModeSwitch').addEventListener('change', (e) => {
+        if (e.target.checked) {
+          darkMode.enable();
+        } else {
+          darkMode.disable();
+        }
+      });
+
+      // Save settings
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const newSettings = {
+          darkMode: document.getElementById('darkModeSwitch').checked,
+          notifications: document.getElementById('notificationsSwitch').checked,
+          language: document.getElementById('languageSelect').value
+        };
+
+        storage.updateSettings(newSettings);
+        notifier.success('Configurações salvas com sucesso!');
+      });
+
+      // Export data
+      document.getElementById('exportDataBtn').addEventListener('click', () => {
+        const data = {
+          users: localStorage.getItem('users'),
+          classrooms: localStorage.getItem('classrooms'),
+          assignments: localStorage.getItem('assignments'),
+          posts: localStorage.getItem('posts'),
+          notifications: localStorage.getItem('notifications'),
+          settings: localStorage.getItem('settings')
+        };
+
+        const dataStr = JSON.stringify(data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `classroom-export-${new Date().getTime()}.json`;
+        link.click();
+
+        notifier.success('Dados exportados com sucesso!');
+      });
+
+      // Clear data
+      document.getElementById('clearDataBtn').addEventListener('click', () => {
+        notifier.confirm(
+          'Limpar Dados',
+          'Você tem certeza? Esta ação não pode ser desfeita e removerá todos os seus dados locais.',
+          () => {
+            localStorage.clear();
+            notifier.success('Dados removidos!');
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 1000);
+          }
+        );
+      });
+
+      // Navigation
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.location.href = btn.dataset.nav + '.html';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
